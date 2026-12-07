@@ -6,6 +6,17 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { homeForRole } from "@/components/auth/ProtectedRoute";
 import Button from "@/components/ui/Button";
+import {
+  DropletIcon,
+  MapPinIcon,
+  UsersIcon,
+  ZapIcon,
+  AlertTriangleIcon,
+  MailIcon,
+  LockIcon,
+  EyeIcon,
+  EyeOffIcon,
+} from "@/components/ui/Icons";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -67,8 +78,8 @@ export default function LoginPage() {
 
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-2.5 text-white group">
-            <span className="text-3xl p-2 bg-white/10 rounded-xl backdrop-blur-sm group-hover:bg-white/20 transition">
-              💧
+            <span className="p-2 bg-white/15 rounded-xl backdrop-blur-sm group-hover:bg-white/25 transition inline-flex items-center justify-center">
+              <DropletIcon className="w-6 h-6 text-white" />
             </span>
             <span className="text-2xl font-bold tracking-tight">Empty Bottle</span>
           </Link>
@@ -89,7 +100,9 @@ export default function LoginPage() {
 
           <div className="space-y-4 pt-4 border-t border-white/20">
             <div className="flex items-start gap-3.5">
-              <span className="text-xl p-1.5 bg-white/10 rounded-lg">📍</span>
+              <span className="p-2 bg-white/10 rounded-lg inline-flex items-center justify-center shrink-0">
+                <MapPinIcon className="w-5 h-5 text-blue-100" />
+              </span>
               <div>
                 <h4 className="font-semibold text-sm text-white">Campus-wide Points</h4>
                 <p className="text-xs text-blue-100/80 mt-0.5">
@@ -99,7 +112,9 @@ export default function LoginPage() {
             </div>
 
             <div className="flex items-start gap-3.5">
-              <span className="text-xl p-1.5 bg-white/10 rounded-lg">👥</span>
+              <span className="p-2 bg-white/10 rounded-lg inline-flex items-center justify-center shrink-0">
+                <UsersIcon className="w-5 h-5 text-blue-100" />
+              </span>
               <div>
                 <h4 className="font-semibold text-sm text-white">Live Crowd Estimates</h4>
                 <p className="text-xs text-blue-100/80 mt-0.5">
@@ -109,7 +124,9 @@ export default function LoginPage() {
             </div>
 
             <div className="flex items-start gap-3.5">
-              <span className="text-xl p-1.5 bg-white/10 rounded-lg">⚡</span>
+              <span className="p-2 bg-white/10 rounded-lg inline-flex items-center justify-center shrink-0">
+                <ZapIcon className="w-5 h-5 text-blue-100" />
+              </span>
               <div>
                 <h4 className="font-semibold text-sm text-white">Rapid Issue Resolution</h4>
                 <p className="text-xs text-blue-100/80 mt-0.5">
@@ -121,7 +138,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 text-xs text-blue-200">
-          <span>&copy; {new Date().getFullYear()} Empty Bottle • LPU Campus</span>
+          <span>&copy; {new Date().getFullYear()} Empty Bottle &bull; LPU Campus</span>
         </div>
       </div>
 
@@ -139,8 +156,10 @@ export default function LoginPage() {
             </Link>
 
             <div className="lg:hidden flex items-center gap-2">
-              <span className="text-xl">💧</span>
-              <span className="font-bold text-gray-900">Empty Bottle</span>
+              <span className="h-7 w-7 rounded-lg bg-blue-600 text-white inline-flex items-center justify-center">
+                <DropletIcon className="w-4 h-4" />
+              </span>
+              <span className="font-bold text-slate-900">Empty Bottle</span>
             </div>
           </div>
 
@@ -161,7 +180,7 @@ export default function LoginPage() {
                 role="alert"
                 className="mb-5 p-3.5 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-sm text-red-700 animate-in fade-in"
               >
-                <span className="text-base shrink-0">⚠️</span>
+                <AlertTriangleIcon className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                 <div className="flex-1 text-xs sm:text-sm">{serverError}</div>
               </div>
             )}
@@ -176,8 +195,8 @@ export default function LoginPage() {
                   Email Address
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-sm">
-                    ✉️
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <MailIcon className="w-4 h-4" />
                   </span>
                   <input
                     id="login-email"
@@ -216,8 +235,8 @@ export default function LoginPage() {
                   </label>
                 </div>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-sm">
-                    🔒
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <LockIcon className="w-4 h-4" />
                   </span>
                   <input
                     id="login-password"
@@ -230,7 +249,7 @@ export default function LoginPage() {
                       setPassword(e.target.value);
                       if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: "" }));
                     }}
-                    placeholder="••••••••"
+                    placeholder="Enter your password"
                     className={`w-full pl-10 pr-11 py-2.5 text-sm bg-white border rounded-xl transition text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-1 ${
                       fieldErrors.password
                         ? "border-red-300 focus:border-red-500 focus:ring-red-300"
@@ -240,10 +259,14 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 text-sm focus:outline-none"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
-                    {showPassword ? "🙈" : "👁️"}
+                    {showPassword ? (
+                      <EyeOffIcon className="w-4 h-4" />
+                    ) : (
+                      <EyeIcon className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
                 {fieldErrors.password && (

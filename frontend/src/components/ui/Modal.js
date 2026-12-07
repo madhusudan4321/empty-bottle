@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { XIcon } from "@/components/ui/Icons";
 
 export default function Modal({
   isOpen,
@@ -79,10 +80,10 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1.5 rounded-lg transition-colors -mr-2 -mt-1"
+            className="text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1.5 rounded-lg transition-colors -mr-2 -mt-1 cursor-pointer"
             aria-label="Close modal"
           >
-            ✕
+            <XIcon className="w-4 h-4" />
           </button>
         </div>
 

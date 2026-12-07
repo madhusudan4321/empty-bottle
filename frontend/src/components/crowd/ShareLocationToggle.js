@@ -2,6 +2,7 @@
 
 import { useCrowdTracker } from "./CrowdTrackerProvider";
 import { useAuth } from "@/context/AuthContext";
+import { MapPinIcon, AlertTriangleIcon } from "@/components/ui/Icons";
 
 export default function ShareLocationToggle({ compact = false }) {
   const { user } = useAuth();
@@ -40,8 +41,9 @@ export default function ShareLocationToggle({ compact = false }) {
           </button>
         </label>
         {sharing && currentWaterPoint && (
-          <div className="text-[11px] text-emerald-700 font-medium truncate">
-            📍 Near: {currentWaterPoint.name}
+          <div className="text-[11px] text-emerald-700 font-medium truncate flex items-center gap-1">
+            <MapPinIcon className="w-3 h-3 shrink-0" />
+            <span className="truncate">Near: {currentWaterPoint.name}</span>
           </div>
         )}
       </div>
@@ -85,7 +87,7 @@ export default function ShareLocationToggle({ compact = false }) {
       <div className="mt-3 pt-3 border-t border-gray-100 flex flex-col gap-1.5 text-xs">
         {sharing && currentWaterPoint ? (
           <div className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md font-medium border border-emerald-100">
-            <span>📍</span>
+            <MapPinIcon className="w-3.5 h-3.5 shrink-0" />
             <span>
               You are near: <strong>{currentWaterPoint.name}</strong>
             </span>
@@ -93,19 +95,23 @@ export default function ShareLocationToggle({ compact = false }) {
         ) : sharing && status === "active" ? (
           <div className="text-blue-600 flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-            <span>Location active • Walking on campus</span>
+            <span>Location active &bull; Walking on campus</span>
           </div>
         ) : null}
 
         {status === "denied" && (
-          <div className="text-amber-800 bg-amber-50 p-2 rounded border border-amber-200">
-            ⚠️ Location permission was denied in your browser settings. Please allow location access to enable crowd sharing.
+          <div className="text-amber-800 bg-amber-50 p-2 rounded border border-amber-200 flex items-start gap-2">
+            <AlertTriangleIcon className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>
+              Location permission was denied in your browser settings. Please allow location access to enable crowd sharing.
+            </span>
           </div>
         )}
 
         {status === "unavailable" && (
-          <div className="text-amber-800 bg-amber-50 p-2 rounded border border-amber-200">
-            ⚠️ Geolocation is unavailable on this browser or device.
+          <div className="text-amber-800 bg-amber-50 p-2 rounded border border-amber-200 flex items-start gap-2">
+            <AlertTriangleIcon className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>Geolocation is unavailable on this browser or device.</span>
           </div>
         )}
 

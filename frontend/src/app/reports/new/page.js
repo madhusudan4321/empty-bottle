@@ -19,6 +19,7 @@ import Spinner from "@/components/ui/Spinner";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import { apiFetch } from "@/lib/api";
 import { ISSUE_TYPE_LABELS } from "@/lib/constants";
+import { CheckIcon } from "@/components/ui/Icons";
 
 function ReportForm() {
   const searchParams = useSearchParams();
@@ -110,8 +111,8 @@ function ReportForm() {
     return (
       <Card className="max-w-xl mx-auto border-emerald-200 bg-emerald-50/40">
         <CardContent className="p-8 text-center space-y-4">
-          <div className="h-14 w-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-2xl font-bold">
-            ✓
+          <div className="h-14 w-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+            <CheckIcon className="w-7 h-7" />
           </div>
           <div>
             <h3 className="text-xl font-bold text-gray-900">

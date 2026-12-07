@@ -12,6 +12,13 @@ import ErrorMessage from "@/components/ui/ErrorMessage";
 import EmptyState from "@/components/ui/EmptyState";
 import { SkeletonTable } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
+import {
+  RefreshIcon,
+  PlusIcon,
+  UserIcon,
+  EyeIcon,
+  EyeOffIcon,
+} from "@/components/ui/Icons";
 
 export default function AdminStaffPage() {
   const { success, error: toastError } = useToast();
@@ -137,7 +144,7 @@ export default function AdminStaffPage() {
               onClick={fetchStaff}
               className="flex items-center gap-1.5"
             >
-              <span>🔄</span>
+              <RefreshIcon className="w-3.5 h-3.5" />
               <span>Refresh</span>
             </Button>
             <Button
@@ -149,7 +156,7 @@ export default function AdminStaffPage() {
               }}
               className="flex items-center gap-1.5 shadow-sm"
             >
-              <span>➕</span>
+              <PlusIcon className="w-3.5 h-3.5" />
               <span>Add Staff Member</span>
             </Button>
           </div>
@@ -206,7 +213,10 @@ export default function AdminStaffPage() {
                 {staffList.map((staff) => (
                   <tr key={staff._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-5 py-4 whitespace-nowrap font-bold text-gray-900">
-                      👤 {staff.name}
+                      <span className="inline-flex items-center gap-2">
+                        <UserIcon className="w-4 h-4 text-slate-400" />
+                        <span>{staff.name}</span>
+                      </span>
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap text-xs text-gray-600 font-mono">
                       {staff.email}
@@ -250,7 +260,10 @@ export default function AdminStaffPage() {
               <div key={staff._id} className="p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h4 className="font-bold text-gray-900 text-sm">👤 {staff.name}</h4>
+                    <h4 className="font-bold text-gray-900 text-sm inline-flex items-center gap-1.5">
+                      <UserIcon className="w-3.5 h-3.5 text-slate-400" />
+                      <span>{staff.name}</span>
+                    </h4>
                     <p className="text-xs text-gray-500 font-mono mt-0.5">{staff.email}</p>
                   </div>
                   {staff.isActive ? (
@@ -370,9 +383,14 @@ export default function AdminStaffPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 text-sm focus:outline-none"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? "🙈" : "👁️"}
+                {showPassword ? (
+                  <EyeOffIcon className="w-4 h-4" />
+                ) : (
+                  <EyeIcon className="w-4 h-4" />
+                )}
               </button>
             </div>
             {formErrors.password && (

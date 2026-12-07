@@ -26,6 +26,11 @@ import { useCrowd } from "@/hooks/useCrowd";
 import { useMyLocation } from "@/hooks/useMyLocation";
 import WaterMapClient from "@/components/map/WaterMapClient";
 import {
+  AlertTriangleIcon,
+  MapPinIcon,
+  ExternalLinkIcon,
+} from "@/components/ui/Icons";
+import {
   getDistanceInMeters,
   formatDistance,
   formatRelativeTime,
@@ -199,8 +204,9 @@ function WaterPointDetailContent({ userPosition = null }) {
             &larr; Back to List
           </Button>
           <Link href={`/reports/new?waterPointId=${waterPoint._id}`}>
-            <Button variant="danger" size="sm">
-              ⚠️ Report Issue
+            <Button variant="danger" size="sm" className="gap-1.5">
+              <AlertTriangleIcon className="w-3.5 h-3.5" />
+              <span>Report Issue</span>
             </Button>
           </Link>
         </div>
@@ -215,15 +221,17 @@ function WaterPointDetailContent({ userPosition = null }) {
             </CardHeader>
             <CardContent className="space-y-6">
               {(waterPoint.building || waterPoint.floor || waterPoint.landmark) && (
-                <div className="p-3 bg-blue-50 border border-blue-100 rounded-lg text-sm text-blue-900 font-medium">
-                  📍{" "}
-                  {[
-                    waterPoint.building,
-                    waterPoint.floor ? `Floor ${waterPoint.floor}` : null,
-                    waterPoint.landmark ? `Near ${waterPoint.landmark}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" • ")}
+                <div className="p-3 bg-blue-50 border border-blue-100 rounded-lg text-sm text-blue-900 font-medium flex items-center gap-2">
+                  <MapPinIcon className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>
+                    {[
+                      waterPoint.building,
+                      waterPoint.floor ? `Floor ${waterPoint.floor}` : null,
+                      waterPoint.landmark ? `Near ${waterPoint.landmark}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" • ")}
+                  </span>
                 </div>
               )}
 
@@ -392,7 +400,7 @@ function WaterPointDetailContent({ userPosition = null }) {
                     className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition-colors"
                   >
                     <span>Open in External Maps</span>
-                    <span>↗</span>
+                    <ExternalLinkIcon className="w-3.5 h-3.5" />
                   </a>
                 </div>
               )}

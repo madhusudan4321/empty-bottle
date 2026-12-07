@@ -20,7 +20,7 @@ export default function Tabs({
                   : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
               }`}
             >
-              {tab.icon && <span>{tab.icon}</span>}
+              {tab.icon && <span className="inline-flex items-center">{tab.icon}</span>}
               <span>{tab.label}</span>
               {typeof tab.count === "number" && (
                 <span

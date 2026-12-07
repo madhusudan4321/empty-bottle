@@ -10,6 +10,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import ErrorMessage from "@/components/ui/ErrorMessage";
 import { SkeletonCard } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
+import { ClipboardListIcon, WrenchIcon, CheckCircleIcon } from "@/components/ui/Icons";
 
 function StaffPortalContent() {
   const { success, error: toastError } = useToast();
@@ -103,9 +104,9 @@ function StaffPortalContent() {
   }, [activeTab, todoTasks, inProgressTasks, doneTasks]);
 
   const tabsConfig = [
-    { id: "todo", label: "To Do", count: todoTasks.length, icon: "📋" },
-    { id: "in_progress", label: "In Progress", count: inProgressTasks.length, icon: "🔧" },
-    { id: "done", label: "Done", count: doneTasks.length, icon: "✅" },
+    { id: "todo", label: "To Do", count: todoTasks.length, icon: <ClipboardListIcon className="w-4 h-4" /> },
+    { id: "in_progress", label: "In Progress", count: inProgressTasks.length, icon: <WrenchIcon className="w-4 h-4" /> },
+    { id: "done", label: "Done", count: doneTasks.length, icon: <CheckCircleIcon className="w-4 h-4" /> },
   ];
 
   // Action handler for Next Allowed Step:
