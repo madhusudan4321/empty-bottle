@@ -5,13 +5,22 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import {
+  DropletIcon,
+  LayoutDashboardIcon,
+  WrenchIcon,
+  ClipboardListIcon,
+  MapPinIcon,
+  UsersIcon,
+  LogOutIcon,
+} from "@/components/ui/Icons";
 
 const ADMIN_NAV_LINKS = [
-  { href: "/admin", label: "Dashboard", icon: "📊" },
-  { href: "/admin/maintenance", label: "Maintenance", icon: "🛠️" },
-  { href: "/admin/reports", label: "Reports", icon: "📋" },
-  { href: "/admin/water-points", label: "Water Points", icon: "🚰" },
-  { href: "/admin/staff", label: "Staff", icon: "👥" },
+  { href: "/admin", label: "Dashboard", Icon: LayoutDashboardIcon },
+  { href: "/admin/maintenance", label: "Maintenance", Icon: WrenchIcon },
+  { href: "/admin/reports", label: "Reports", Icon: ClipboardListIcon },
+  { href: "/admin/water-points", label: "Water Points", Icon: MapPinIcon },
+  { href: "/admin/staff", label: "Staff", Icon: UsersIcon },
 ];
 
 function AdminHeader() {
@@ -42,14 +51,14 @@ function AdminHeader() {
           <div className="flex items-center gap-6 lg:gap-8">
             <Link
               href="/admin"
-              className="flex items-center gap-2 text-gray-900 font-bold text-base sm:text-lg tracking-tight group"
+              className="flex items-center gap-2.5 text-slate-900 font-bold text-base sm:text-lg tracking-tight group"
             >
-              <span className="text-2xl p-1 bg-blue-100 rounded-lg text-blue-600 group-hover:scale-105 transition-transform">
-                💧
+              <span className="h-9 w-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:shadow transition-shadow">
+                <DropletIcon className="w-5 h-5" />
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-2">
                 <span>Empty Bottle</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold tracking-wide">
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold tracking-wide">
                   Admin
                 </span>
               </span>
@@ -59,17 +68,18 @@ function AdminHeader() {
             <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5" aria-label="Admin Navigation">
               {ADMIN_NAV_LINKS.map((link) => {
                 const active = isLinkActive(link.href);
+                const NavIcon = link.Icon;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all ${
                       active
-                        ? "bg-blue-50 text-blue-700 shadow-sm border border-blue-100"
-                        : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                        ? "bg-blue-50 text-blue-700 shadow-xs border border-blue-100"
+                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                     }`}
                   >
-                    <span>{link.icon}</span>
+                    <NavIcon className="w-3.5 h-3.5" />
                     <span>{link.label}</span>
                   </Link>
                 );
@@ -89,10 +99,10 @@ function AdminHeader() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1 text-xs text-red-600 hover:text-red-700 font-semibold px-3 py-1.5 rounded-lg border border-red-200 hover:bg-red-50 hover:border-red-300 transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-red-600 font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-red-50 hover:border-red-200 transition-all shadow-xs cursor-pointer"
             >
+              <LogOutIcon className="w-3.5 h-3.5" />
               <span>Logout</span>
-              <span>🚪</span>
             </button>
           </div>
 
@@ -143,6 +153,7 @@ function AdminHeader() {
           <nav className="space-y-1">
             {ADMIN_NAV_LINKS.map((link) => {
               const active = isLinkActive(link.href);
+              const NavIcon = link.Icon;
               return (
                 <Link
                   key={link.href}
@@ -151,24 +162,24 @@ function AdminHeader() {
                   className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
                     active
                       ? "bg-blue-50 text-blue-700 font-semibold"
-                      : "text-gray-700 hover:bg-gray-100"
+                      : "text-slate-700 hover:bg-slate-100"
                   }`}
                 >
-                  <span className="text-base">{link.icon}</span>
+                  <NavIcon className="w-4 h-4" />
                   <span>{link.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="pt-2 border-t border-gray-100">
+          <div className="pt-2 border-t border-slate-100">
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition cursor-pointer"
             >
+              <LogOutIcon className="w-4 h-4" />
               <span>Logout</span>
-              <span>🚪</span>
             </button>
           </div>
         </div>

@@ -13,6 +13,7 @@ import { StatusBadge } from "@/components/ui/Badge";
 import { apiFetch } from "@/lib/api";
 import { ISSUE_TYPE_LABELS } from "@/lib/constants";
 import { formatRelativeTime } from "../water-points/distance";
+import { MapPinIcon, PlusIcon } from "@/components/ui/Icons";
 
 function ReportsHistoryContent() {
   const [reports, setReports] = useState([]);
@@ -59,8 +60,9 @@ function ReportsHistoryContent() {
       subtitle="Track campus maintenance updates and resolution progress for issues you reported."
       actions={
         <Link href="/reports/new">
-          <Button variant="primary" size="sm">
-            + Report New Issue
+          <Button variant="primary" size="sm" className="gap-1.5">
+            <PlusIcon className="w-3.5 h-3.5" />
+            <span>Report New Issue</span>
           </Button>
         </Link>
       }
@@ -141,7 +143,7 @@ function ReportsHistoryContent() {
                       </div>
 
                       <p className="text-xs font-medium text-gray-600 flex items-center gap-1.5">
-                        <span>📍</span>
+                        <MapPinIcon className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span>{waterPointName}</span>
                       </p>
 

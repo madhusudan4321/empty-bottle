@@ -2,6 +2,11 @@
 
 import { useState } from "react";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import {
+  MapPinIcon,
+  CrosshairIcon,
+  ExternalLinkIcon,
+} from "@/components/ui/Icons";
 
 function WaterPointForm({ waterPoint, onClose, onSubmit, isLoading }) {
   const isEditing = Boolean(waterPoint);
@@ -249,7 +254,7 @@ function WaterPointForm({ waterPoint, onClose, onSubmit, isLoading }) {
                 </>
               ) : (
                 <>
-                  <span>📍</span>
+                  <MapPinIcon className="w-3.5 h-3.5" />
                   <span>Use my current location</span>
                 </>
               )}
@@ -258,7 +263,7 @@ function WaterPointForm({ waterPoint, onClose, onSubmit, isLoading }) {
 
           {gpsLoading && (
             <div className="p-2.5 bg-blue-100/70 border border-blue-300 rounded text-xs text-blue-900 flex items-center gap-2">
-              <span className="animate-pulse">🛰️</span>
+              <CrosshairIcon className="w-4 h-4 animate-pulse text-blue-700 shrink-0" />
               <span>Getting accurate location... stay next to the water point</span>
             </div>
           )}
@@ -346,7 +351,7 @@ function WaterPointForm({ waterPoint, onClose, onSubmit, isLoading }) {
                 className="text-xs text-blue-600 hover:text-blue-800 underline inline-flex items-center gap-1 font-medium"
               >
                 <span>Check on Google Maps</span>
-                <span>↗</span>
+                <ExternalLinkIcon className="w-3.5 h-3.5" />
               </a>
             </div>
           )}

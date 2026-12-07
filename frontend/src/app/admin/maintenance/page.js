@@ -16,6 +16,17 @@ import { SkeletonTable } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
 import { formatRelativeTime } from "../../water-points/distance";
 import { ISSUE_TYPE_LABELS } from "@/lib/constants";
+import {
+  RefreshIcon,
+  UserIcon,
+  UsersIcon,
+  EyeIcon,
+  WrenchIcon,
+  CheckSquareIcon,
+  CheckCircleIcon,
+  DropletIcon,
+  CheckIcon,
+} from "@/components/ui/Icons";
 
 export default function AdminMaintenancePage() {
   const { success, error: toastError } = useToast();
@@ -224,7 +235,7 @@ export default function AdminMaintenancePage() {
             onClick={fetchRequests}
             className="flex items-center gap-1.5"
           >
-            <span>🔄</span>
+            <RefreshIcon className="w-3.5 h-3.5" />
             <span>Refresh</span>
           </Button>
         }
@@ -387,8 +398,9 @@ export default function AdminMaintenancePage() {
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap text-xs text-gray-700">
                         {req.assignedStaff ? (
-                          <span className="font-semibold text-gray-900">
-                            👤 {req.assignedStaff.name}
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                            <UserIcon className="w-3.5 h-3.5 text-slate-400" />
+                            <span>{req.assignedStaff.name}</span>
                           </span>
                         ) : (
                           <span className="text-gray-400 italic">Unassigned</span>
@@ -442,8 +454,9 @@ export default function AdminMaintenancePage() {
                     <span className="text-xs font-medium text-gray-700 bg-gray-100 px-2 py-0.5 rounded-md">
                       {ISSUE_TYPE_LABELS[req.issue] || req.issue}
                     </span>
-                    <span className="text-xs text-gray-500">
-                      👥 {req.distinctReporterCount || 1} reporter(s)
+                    <span className="inline-flex items-center gap-1 text-xs text-gray-500">
+                      <UsersIcon className="w-3.5 h-3.5 text-slate-400" />
+                      <span>{req.distinctReporterCount || 1} reporter(s)</span>
                     </span>
                   </div>
 
@@ -488,8 +501,10 @@ export default function AdminMaintenancePage() {
                     size="sm"
                     loading={actionLoading}
                     onClick={handleAcknowledge}
+                    className="gap-1.5"
                   >
-                    👁️ Acknowledge Request
+                    <EyeIcon className="w-3.5 h-3.5" />
+                    <span>Acknowledge Request</span>
                   </Button>
                 )}
 
@@ -501,8 +516,10 @@ export default function AdminMaintenancePage() {
                     disabled={!selectedStaffId}
                     loading={actionLoading}
                     onClick={handleAssign}
+                    className="gap-1.5"
                   >
-                    👤 {selectedRequest.assignedStaff ? "Re-assign Staff" : "Assign to Staff"}
+                    <UserIcon className="w-3.5 h-3.5" />
+                    <span>{selectedRequest.assignedStaff ? "Re-assign Staff" : "Assign to Staff"}</span>
                   </Button>
                 )}
 
@@ -513,8 +530,10 @@ export default function AdminMaintenancePage() {
                     size="sm"
                     loading={actionLoading}
                     onClick={() => handleStatusTransition("in_progress")}
+                    className="gap-1.5"
                   >
-                    🔧 Start Work (Admin override)
+                    <WrenchIcon className="w-3.5 h-3.5" />
+                    <span>Start Work (Admin override)</span>
                   </Button>
                 )}
 
@@ -524,8 +543,10 @@ export default function AdminMaintenancePage() {
                     size="sm"
                     loading={actionLoading}
                     onClick={() => handleStatusTransition("fixed")}
+                    className="gap-1.5"
                   >
-                    ✨ Mark Fixed
+                    <CheckSquareIcon className="w-3.5 h-3.5" />
+                    <span>Mark Fixed</span>
                   </Button>
                 )}
 
@@ -535,8 +556,10 @@ export default function AdminMaintenancePage() {
                     size="sm"
                     loading={actionLoading}
                     onClick={handleVerify}
+                    className="gap-1.5"
                   >
-                    ✅ Verify Repair
+                    <CheckCircleIcon className="w-3.5 h-3.5" />
+                    <span>Verify Repair</span>
                   </Button>
                 )}
 
@@ -546,14 +569,17 @@ export default function AdminMaintenancePage() {
                     size="sm"
                     loading={actionLoading}
                     onClick={() => setConfirmOpen(true)}
+                    className="gap-1.5"
                   >
-                    🚰 Mark Available &amp; Complete
+                    <DropletIcon className="w-3.5 h-3.5" />
+                    <span>Mark Available &amp; Complete</span>
                   </Button>
                 )}
 
                 {selectedRequest.status === "available" && (
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
-                    ✓ Completed &bull; Water point is Available
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                    <CheckIcon className="w-3.5 h-3.5" />
+                    <span>Completed &bull; Water point is Available</span>
                   </span>
                 )}
               </div>
@@ -659,7 +685,10 @@ export default function AdminMaintenancePage() {
                   {selectedRequest.reportIds.map((rep, idx) => (
                     <div key={rep._id || idx} className="p-3 bg-white text-xs space-y-1">
                       <div className="flex items-center justify-between font-semibold text-gray-800">
-                        <span>👤 {rep.userId?.name || "Student"}</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <UserIcon className="w-3.5 h-3.5 text-slate-400" />
+                          <span>{rep.userId?.name || "Student"}</span>
+                        </span>
                         <span className="text-gray-400 font-normal">{formatRelativeTime(rep.createdAt)}</span>
                       </div>
                       {rep.description ? (

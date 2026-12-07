@@ -39,11 +39,10 @@ export default function PageLayout({
         {children}
       </main>
 
-      <footer className="border-t border-gray-200 bg-white py-6 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-500">
+      <footer className="border-t border-slate-200 bg-white py-6 mt-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
           <p>
-            Campus Drinking Water Management System &bull; The Empty Bottle
-            Problem
+            Empty Bottle &mdash; Campus Drinking Water Management System
           </p>
         </div>
       </footer>

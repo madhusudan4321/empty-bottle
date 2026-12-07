@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
+import { CheckCircleIcon, XCircleIcon, InfoIcon, XIcon } from "@/components/ui/Icons";
 
 const ToastContext = createContext({
   addToast: () => {},
@@ -69,8 +70,14 @@ export function ToastProvider({ children }) {
                 : "bg-white border-blue-200 text-gray-900 shadow-blue-500/10"
             }`}
           >
-            <span className="text-lg shrink-0">
-              {toast.type === "success" ? "✅" : toast.type === "error" ? "❌" : "ℹ️"}
+            <span className="shrink-0 mt-0.5">
+              {toast.type === "success" ? (
+                <CheckCircleIcon className="w-4 h-4 text-emerald-600" />
+              ) : toast.type === "error" ? (
+                <XCircleIcon className="w-4 h-4 text-red-600" />
+              ) : (
+                <InfoIcon className="w-4 h-4 text-blue-600" />
+              )}
             </span>
             <div className="flex-1 min-w-0">
               {toast.title && (
@@ -93,10 +100,10 @@ export function ToastProvider({ children }) {
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-gray-400 hover:text-gray-600 p-0.5 rounded transition-colors text-sm"
+              className="text-gray-400 hover:text-gray-600 p-1 rounded transition-colors cursor-pointer"
               aria-label="Close"
             >
-              ✕
+              <XIcon className="w-3.5 h-3.5" />
             </button>
           </div>
         ))}

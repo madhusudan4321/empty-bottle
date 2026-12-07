@@ -18,6 +18,7 @@ import {
   MAX_ACCURACY_METERS,
 } from "@/lib/geofence";
 import { getDistanceInMeters } from "@/app/water-points/distance";
+import { TerminalIcon } from "@/components/ui/Icons";
 
 const CrowdTrackerContext = createContext({
   sharing: false,
@@ -651,7 +652,10 @@ export function CrowdTrackerProvider({ children }) {
       {isDebug && user && user.role === "student" && sharing && (
         <div className="fixed bottom-4 right-4 z-50 max-w-xs bg-gray-950/90 backdrop-blur text-white text-[11px] font-mono p-3 rounded-xl shadow-2xl border border-gray-700 pointer-events-auto space-y-1.5">
           <div className="flex items-center justify-between border-b border-gray-800 pb-1 font-semibold text-gray-200">
-            <span>🐞 Crowd Debug</span>
+            <span className="inline-flex items-center gap-1.5">
+              <TerminalIcon className="w-3.5 h-3.5 text-blue-400" />
+              <span>Crowd Debug</span>
+            </span>
             <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
               ?debug=1
             </span>

@@ -22,6 +22,12 @@ import { useCrowd } from "@/hooks/useCrowd";
 import { useMyLocation } from "@/hooks/useMyLocation";
 import WaterMapClient from "@/components/map/WaterMapClient";
 import {
+  ClipboardListIcon,
+  MapIcon,
+  AlertTriangleIcon,
+  MapPinIcon,
+} from "@/components/ui/Icons";
+import {
   getDistanceInMeters,
   formatDistance,
   formatRelativeTime,
@@ -105,10 +111,10 @@ function WaterPointsContent({ userPosition = null }) {
     {
       id: "list",
       label: "List View",
-      icon: "📋",
+      icon: <ClipboardListIcon className="w-4 h-4" />,
       count: sortedWaterPoints.length,
     },
-    { id: "map", label: "Campus Map", icon: "🗺️" },
+    { id: "map", label: "Campus Map", icon: <MapIcon className="w-4 h-4" /> },
   ];
 
   return (
@@ -121,8 +127,9 @@ function WaterPointsContent({ userPosition = null }) {
       }
       actions={
         <Link href="/reports/new">
-          <Button variant="outline" size="sm">
-            ⚠️ Report Outage
+          <Button variant="outline" size="sm" className="gap-1.5">
+            <AlertTriangleIcon className="w-3.5 h-3.5 text-amber-600" />
+            <span>Report Outage</span>
           </Button>
         </Link>
       }
@@ -168,8 +175,9 @@ function WaterPointsContent({ userPosition = null }) {
           {activeTab === "map" && (
             <div className="space-y-3">
               {locError && (
-                <div className="p-3 bg-amber-50 text-amber-900 border border-amber-200 rounded-lg text-xs flex items-center justify-between">
-                  <span>📍 {locError}</span>
+                <div className="p-3 bg-amber-50 text-amber-900 border border-amber-200 rounded-lg text-xs flex items-center gap-2">
+                  <MapPinIcon className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>{locError}</span>
                 </div>
               )}
               <WaterMapClient
@@ -238,13 +246,14 @@ function WaterPointsContent({ userPosition = null }) {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="text-xs"
+                          className="text-xs gap-1.5"
                           onClick={() => {
                             setSelectedId(wp._id);
                             setActiveTab("map");
                           }}
                         >
-                          🗺️ Show on map
+                          <MapIcon className="w-3.5 h-3.5" />
+                          <span>Show on map</span>
                         </Button>
                         <Link href={`/reports/new?waterPointId=${wp._id}`}>
                           <Button

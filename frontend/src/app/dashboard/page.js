@@ -24,6 +24,13 @@ import ShareLocationToggle from "@/components/crowd/ShareLocationToggle";
 import { apiFetch } from "@/lib/api";
 import { ISSUE_TYPE_LABELS } from "@/lib/constants";
 import {
+  DropletIcon,
+  AlertTriangleIcon,
+  ClipboardListIcon,
+  MapIcon,
+  ShieldCheckIcon,
+} from "@/components/ui/Icons";
+import {
   getDistanceInMeters,
   formatDistance,
   formatRelativeTime,
@@ -102,7 +109,7 @@ function DashboardContent({ userPosition = null }) {
 
   return (
     <PageLayout
-      title={`Hi, ${user?.name || "Student"} 👋`}
+      title={`Welcome back, ${user?.name || "Student"}`}
       subtitle="Find clean, cold drinking water points across campus and report outages."
     >
       {/* Quick Action Grid */}
@@ -110,14 +117,14 @@ function DashboardContent({ userPosition = null }) {
         <Link href="/water-points" className="block group">
           <Card className="h-full hover:border-blue-300 transition-all shadow-sm hover:shadow-md">
             <CardContent className="p-5 flex items-start gap-4">
-              <span className="text-3xl p-2.5 bg-blue-100 rounded-xl text-blue-600">
-                🚰
+              <span className="p-3 bg-blue-50 rounded-xl text-blue-600 inline-flex items-center justify-center shrink-0">
+                <DropletIcon className="w-6 h-6" />
               </span>
               <div>
-                <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                <h3 className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
                   Find Drinking Water
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   View all campus water dispensers and check live operational status.
                 </p>
               </div>
@@ -128,14 +135,14 @@ function DashboardContent({ userPosition = null }) {
         <Link href="/reports/new" className="block group">
           <Card className="h-full hover:border-amber-300 transition-all shadow-sm hover:shadow-md">
             <CardContent className="p-5 flex items-start gap-4">
-              <span className="text-3xl p-2.5 bg-amber-100 rounded-xl text-amber-600">
-                ⚠️
+              <span className="p-3 bg-amber-50 rounded-xl text-amber-600 inline-flex items-center justify-center shrink-0">
+                <AlertTriangleIcon className="w-6 h-6" />
               </span>
               <div>
-                <h3 className="font-semibold text-gray-900 group-hover:text-amber-600 transition-colors">
+                <h3 className="font-semibold text-slate-900 group-hover:text-amber-600 transition-colors">
                   Report a Problem
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Let facilities know about empty dispensers, warm water, dirt, or leaks.
                 </p>
               </div>
@@ -146,14 +153,14 @@ function DashboardContent({ userPosition = null }) {
         <Link href="/reports" className="block group">
           <Card className="h-full hover:border-emerald-300 transition-all shadow-sm hover:shadow-md">
             <CardContent className="p-5 flex items-start gap-4">
-              <span className="text-3xl p-2.5 bg-emerald-100 rounded-xl text-emerald-600">
-                📋
+              <span className="p-3 bg-emerald-50 rounded-xl text-emerald-600 inline-flex items-center justify-center shrink-0">
+                <ClipboardListIcon className="w-6 h-6" />
               </span>
               <div>
-                <h3 className="font-semibold text-gray-900 group-hover:text-emerald-600 transition-colors">
+                <h3 className="font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors">
                   My Reports History
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Track resolution progress on issues you reported to campus staff.
                 </p>
               </div>
@@ -205,8 +212,8 @@ function DashboardContent({ userPosition = null }) {
             <Card className="overflow-hidden shadow-sm hover:border-gray-300 transition-all">
               <div className="p-3 sm:p-4 border-b border-gray-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-base sm:text-lg">🗺️</span>
-                  <h3 className="font-bold text-gray-900 text-sm">
+                  <MapIcon className="w-4 h-4 text-blue-600" />
+                  <h3 className="font-bold text-slate-900 text-sm">
                     Interactive Campus Map
                   </h3>
                 </div>
@@ -264,7 +271,7 @@ function DashboardContent({ userPosition = null }) {
                               wp.landmark ? `Near ${wp.landmark}` : null,
                             ]
                               .filter(Boolean)
-                              .join(" • ")}
+                              .join(" / ")}
                           </p>
                         )}
 
@@ -381,8 +388,9 @@ function DashboardContent({ userPosition = null }) {
             {/* Notice about Privacy / Presence */}
             <Card className="bg-slate-50 border-slate-200">
               <CardContent className="p-4">
-                <h4 className="text-xs font-semibold text-slate-800">
-                  🔒 Privacy &amp; Crowd Estimation
+                <h4 className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                  <ShieldCheckIcon className="w-4 h-4 text-slate-600" />
+                  <span>Privacy &amp; Crowd Estimation</span>
                 </h4>
                 <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
                   Crowd levels are aggregate estimates calculated automatically. Your

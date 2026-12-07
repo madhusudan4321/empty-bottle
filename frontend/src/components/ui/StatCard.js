@@ -58,7 +58,7 @@ export default function StatCard({
         </div>
         {icon && (
           <span
-            className={`text-2xl p-3 rounded-xl shrink-0 ${
+            className={`p-2.5 rounded-xl shrink-0 inline-flex items-center justify-center ${
               iconBgMap[variant] || iconBgMap.blue
             }`}
           >

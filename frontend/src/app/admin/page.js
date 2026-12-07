@@ -12,6 +12,14 @@ import ErrorMessage from "@/components/ui/ErrorMessage";
 import EmptyState from "@/components/ui/EmptyState";
 import { SkeletonCard } from "@/components/ui/Skeleton";
 import { formatRelativeTime } from "../water-points/distance";
+import {
+  RefreshIcon,
+  DropletIcon,
+  WrenchIcon,
+  ClipboardListIcon,
+  ClockIcon,
+  UsersIcon,
+} from "@/components/ui/Icons";
 
 export default function AdminDashboardPage() {
   const [overview, setOverview] = useState(null);
@@ -142,7 +150,7 @@ export default function AdminDashboardPage() {
               onClick={fetchData}
               className="flex items-center gap-1.5 shadow-sm"
             >
-              <span>🔄</span>
+              <RefreshIcon className="w-3.5 h-3.5" />
               <span>Refresh</span>
             </Button>
           </div>
@@ -153,7 +161,7 @@ export default function AdminDashboardPage() {
         <StatCard
           title="Total Water Points"
           value={wp.total || 0}
-          icon="🚰"
+          icon={<DropletIcon className="w-5 h-5" />}
           variant="blue"
           href="/admin/water-points"
           subtitle={`${wp.available || 0} operational across campus`}
@@ -162,7 +170,7 @@ export default function AdminDashboardPage() {
         <StatCard
           title="Points in Maintenance"
           value={wp.maintenance || 0}
-          icon="🛠️"
+          icon={<WrenchIcon className="w-5 h-5" />}
           variant="amber"
           href="/admin/water-points"
           subtitle={`${wp.unavailable || 0} completely unavailable`}
@@ -171,7 +179,7 @@ export default function AdminDashboardPage() {
         <StatCard
           title="Open Reports"
           value={rep.open || 0}
-          icon="📋"
+          icon={<ClipboardListIcon className="w-5 h-5" />}
           variant="red"
           href="/admin/reports"
           subtitle="Submitted by students awaiting fix"
@@ -184,7 +192,7 @@ export default function AdminDashboardPage() {
               ? `${maint.avgTimeToFixHours} hrs`
               : "—"
           }
-          icon="⏱️"
+          icon={<ClockIcon className="w-5 h-5" />}
           variant="green"
           href="/admin/maintenance"
           subtitle={`${maint.completedCount || 0} requests resolved total`}
@@ -326,18 +334,21 @@ export default function AdminDashboardPage() {
               </h4>
               <div className="flex flex-col gap-2">
                 <Link href="/admin/maintenance">
-                  <Button variant="outline" size="sm" className="w-full justify-start bg-white text-xs">
-                    🛠️ Manage Maintenance Workflow
+                  <Button variant="outline" size="sm" className="w-full justify-start bg-white text-xs gap-2">
+                    <WrenchIcon className="w-3.5 h-3.5 text-slate-600" />
+                    <span>Manage Maintenance Workflow</span>
                   </Button>
                 </Link>
                 <Link href="/admin/staff">
-                  <Button variant="outline" size="sm" className="w-full justify-start bg-white text-xs">
-                    👥 Add / Manage Staff Members
+                  <Button variant="outline" size="sm" className="w-full justify-start bg-white text-xs gap-2">
+                    <UsersIcon className="w-3.5 h-3.5 text-slate-600" />
+                    <span>Add / Manage Staff Members</span>
                   </Button>
                 </Link>
                 <Link href="/admin/water-points">
-                  <Button variant="outline" size="sm" className="w-full justify-start bg-white text-xs">
-                    🚰 Add Water Point (GPS Location)
+                  <Button variant="outline" size="sm" className="w-full justify-start bg-white text-xs gap-2">
+                    <DropletIcon className="w-3.5 h-3.5 text-slate-600" />
+                    <span>Add Water Point (GPS Location)</span>
                   </Button>
                 </Link>
               </div>

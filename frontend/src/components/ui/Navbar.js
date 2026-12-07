@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import ShareLocationToggle from "@/components/crowd/ShareLocationToggle";
+import { DropletIcon, LogOutIcon } from "@/components/ui/Icons";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -58,20 +59,20 @@ export default function Navbar() {
     : "/login";
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo / Brand */}
           <div className="flex items-center gap-3">
-            <Link href={homeHref} className="flex items-center gap-2">
-              <span className="h-9 w-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-                💧
+            <Link href={homeHref} className="flex items-center gap-2.5 group">
+              <span className="h-9 w-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:shadow transition-shadow">
+                <DropletIcon className="w-5 h-5" />
               </span>
               <div className="flex flex-col">
-                <span className="font-bold text-gray-900 leading-tight tracking-tight">
+                <span className="font-bold text-slate-900 leading-tight tracking-tight">
                   Empty Bottle
                 </span>
-                <span className="text-[11px] text-gray-500 font-medium">
+                <span className="text-[11px] text-slate-500 font-medium">
                   Campus Water Management
                 </span>
               </div>
@@ -125,9 +126,10 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="px-2.5 py-1 text-xs font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg border border-red-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg border border-slate-200 hover:border-red-200 transition-colors cursor-pointer"
                 >
-                  Logout
+                  <LogOutIcon className="w-3.5 h-3.5" />
+                  <span>Logout</span>
                 </button>
               </div>
             ) : (

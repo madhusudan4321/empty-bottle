@@ -1,7 +1,7 @@
 export function Card({ children, className = "", ...props }) {
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden ${className}`}
+      className={`bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden ${className}`}
       {...props}
     >
       {children}

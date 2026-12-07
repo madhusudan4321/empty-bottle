@@ -11,6 +11,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { SkeletonTable } from "@/components/ui/Skeleton";
 import { formatRelativeTime } from "../../water-points/distance";
 import { ISSUE_TYPE_LABELS } from "@/lib/constants";
+import { RefreshIcon, UserIcon } from "@/components/ui/Icons";
 
 export default function AdminReportsPage() {
   const [reports, setReports] = useState([]);
@@ -92,7 +93,7 @@ export default function AdminReportsPage() {
             onClick={fetchData}
             className="flex items-center gap-1.5"
           >
-            <span>🔄</span>
+            <RefreshIcon className="w-3.5 h-3.5" />
             <span>Refresh</span>
           </Button>
         }
@@ -225,7 +226,10 @@ export default function AdminReportsPage() {
                   return (
                     <tr key={rep._id} className="hover:bg-gray-50 transition-colors">
                       <td className="px-5 py-4 whitespace-nowrap font-medium text-gray-900">
-                        👤 {rep.userId?.name || "Student"}
+                        <span className="inline-flex items-center gap-1.5">
+                          <UserIcon className="w-3.5 h-3.5 text-slate-400" />
+                          <span>{rep.userId?.name || "Student"}</span>
+                        </span>
                       </td>
                       <td className="px-4 py-4 min-w-[180px]">
                         <div className="font-semibold text-gray-900">{wp.name || "Unknown"}</div>
